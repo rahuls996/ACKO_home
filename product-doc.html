@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACKO Home — Product Document</title>
+<style>
+  @font-face {
+    font-family: 'Euclid Circular B';
+    src: url('https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Regular.otf') format('opentype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'Euclid Circular B';
+    src: url('https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Medium.otf') format('opentype');
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: 'Euclid Circular B';
+    src: url('https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Semibold.otf') format('opentype');
+    font-weight: 600;
+  }
+  @font-face {
+    font-family: 'Euclid Circular B';
+    src: url('https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Bold.otf') format('opentype');
+    font-weight: 700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F8F8FA;
+    --card: #FFFFFF;
+    --text-1: #0F172A;
+    --text-2: #64748B;
+    --text-3: #94A3B8;
+    --purple: #7C3AED;
+    --purple-soft: #F5F3FF;
+    --green: #10B981;
+    --green-soft: #ECFDF5;
+    --blue: #3B82F6;
+    --blue-soft: #EFF6FF;
+    --amber: #F59E0B;
+    --amber-soft: #FFFBEB;
+    --red: #EF4444;
+    --red-soft: #FEF2F2;
+    --pink: #EC4899;
+    --pink-soft: #FDF2F8;
+  }
+
+  body {
+    font-family: 'Euclid Circular B', -apple-system, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text-1);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- Cover ---- */
+  .cover {
+    background: linear-gradient(160deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    color: white;
+    padding: 100px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+
+  .cover-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A78BFA;
+    background: rgba(124,58,237,0.15);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .cover h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cover p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .cover-meta {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    position: relative;
+  }
+
+  /* ---- Layout ---- */
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---- TOC ---- */
+  .toc {
+    padding: 48px 0 32px;
+  }
+
+  .toc-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 16px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .toc-list a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--card);
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    transition: all 0.2s;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .toc-list a:hover {
+    border-color: var(--purple);
+    box-shadow: 0 4px 12px rgba(124,58,237,0.08);
+    transform: translateY(-1px);
+  }
+
+  .toc-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ---- Section ---- */
+  .doc-section {
+    padding: 56px 0 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .doc-section:first-of-type { border-top: none; }
+
+  .section-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .doc-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-1);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-2);
+    margin-bottom: 32px;
+    max-width: 600px;
+  }
+
+  .doc-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-1);
+    margin: 32px 0 12px;
+  }
+
+  .doc-section p {
+    font-size: 15px;
+    color: var(--text-2);
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+
+  .doc-section strong { color: var(--text-1); }
+
+  /* ---- Cards ---- */
+  .doc-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .doc-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .doc-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .doc-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  .doc-card-subtitle {
+    font-size: 13px;
+    color: var(--text-2);
+    margin-top: 2px;
+  }
+
+  .doc-card-body {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  /* ---- Highlight Box ---- */
+  .highlight {
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+
+  .highlight.purple { background: var(--purple-soft); border-left: 4px solid var(--purple); }
+  .highlight.green { background: var(--green-soft); border-left: 4px solid var(--green); }
+  .highlight.blue { background: var(--blue-soft); border-left: 4px solid var(--blue); }
+  .highlight.amber { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+  .highlight.red { background: var(--red-soft); border-left: 4px solid var(--red); }
+  .highlight.dark { background: linear-gradient(145deg, #1A1A2E, #16213E); color: white; border-left: 4px solid var(--purple); }
+
+  .highlight-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .highlight.purple .highlight-title { color: #5B21B6; }
+  .highlight.green .highlight-title { color: #065F46; }
+  .highlight.blue .highlight-title { color: #1E40AF; }
+  .highlight.amber .highlight-title { color: #92400E; }
+  .highlight.red .highlight-title { color: #991B1B; }
+  .highlight.dark .highlight-title { color: #A78BFA; }
+
+  .highlight-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .highlight.purple .highlight-text { color: #6D28D9; }
+  .highlight.green .highlight-text { color: #047857; }
+  .highlight.blue .highlight-text { color: #1D4ED8; }
+  .highlight.amber .highlight-text { color: #B45309; }
+  .highlight.red .highlight-text { color: #B91C1C; }
+  .highlight.dark .highlight-text { color: rgba(255,255,255,0.6); }
+
+  /* ---- Table ---- */
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14px;
+  }
+
+  .doc-table th {
+    text-align: left;
+    padding: 12px 16px;
+    background: var(--bg);
+    color: var(--text-2);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 2px solid rgba(0,0,0,0.06);
+  }
+
+  .doc-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .doc-table td strong { color: var(--text-1); }
+
+  .doc-table tr:last-child td { border-bottom: none; }
+
+  .doc-table .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .tag-green { background: var(--green-soft); color: #059669; }
+  .tag-amber { background: var(--amber-soft); color: #B45309; }
+  .tag-blue { background: var(--blue-soft); color: #2563EB; }
+  .tag-purple { background: var(--purple-soft); color: #7C3AED; }
+  .tag-red { background: var(--red-soft); color: #DC2626; }
+  .tag-pink { background: var(--pink-soft); color: #DB2777; }
+
+  /* ---- Two Col ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  /* ---- List ---- */
+  .doc-list {
+    list-style: none;
+    margin: 12px 0 20px;
+  }
+
+  .doc-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .doc-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ---- Numbered Steps ---- */
+  .steps {
+    counter-reset: step;
+    margin: 16px 0 24px;
+  }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    counter-increment: step;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-num::before { content: counter(step); }
+
+  .step-content { flex: 1; }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-1);
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  /* ---- Quote ---- */
+  .quote {
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--text-1);
+    padding: 24px 0 24px 24px;
+    border-left: 3px solid var(--purple);
+    margin: 24px 0;
+    line-height: 1.5;
+  }
+
+  /* ---- Metric Row ---- */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0 24px;
+  }
+
+  .metric {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.4;
+  }
+
+  /* ---- Flow Diagram ---- */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 20px 0 28px;
+    overflow-x: auto;
+    padding: 8px 0;
+  }
+
+  .flow-step {
+    background: var(--card);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-1);
+    white-space: nowrap;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow {
+    font-size: 18px;
+    color: var(--text-3);
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  /* ---- Persona Mini ---- */
+  .persona-mini {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin: 16px 0 24px;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .persona-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #7C3AED, #5B21B6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .persona-name { font-size: 20px; font-weight: 700; }
+  .persona-role { font-size: 14px; color: var(--text-2); margin-top: 2px; }
+
+  .persona-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .persona-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: var(--bg);
+    color: var(--text-2);
+  }
+
+  /* ---- Module Breakdown ---- */
+  .module {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .module-order {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .module-info { flex: 1; }
+
+  .module-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-1);
+    margin-bottom: 4px;
+  }
+
+  .module-question {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+
+  .module-desc {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  /* ---- Footer ---- */
+  .doc-footer {
+    text-align: center;
+    padding: 60px 0;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 700px) {
+    .cover { padding: 80px 24px 60px; }
+    .cover h1 { font-size: 32px; }
+    .container { padding: 0 20px; }
+    .toc-list { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .cover-meta { flex-direction: column; gap: 8px; }
+    .persona-mini { flex-direction: column; text-align: center; }
+    .persona-tags { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================================ -->
+<!-- COVER -->
+<!-- ================================ -->
+<div class="cover">
+  <div class="cover-tag">Product Document</div>
+  <h1>ACKO Home</h1>
+  <p>Redesigning the home screen to make insurance practical, useful, and worth opening beyond renewal day.</p>
+  <div class="cover-meta">
+    <span>Version 1.0</span>
+    <span>March 2026</span>
+    <span>ACKO Product & Design</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ================================ -->
+<!-- TABLE OF CONTENTS -->
+<!-- ================================ -->
+<nav class="toc">
+  <div class="toc-label">Contents</div>
+  <ul class="toc-list">
+    <li><a href="#problem"><div class="toc-num">01</div>The Problem</a></li>
+    <li><a href="#persona"><div class="toc-num">02</div>User Persona</a></li>
+    <li><a href="#solution"><div class="toc-num">03</div>The Solution</a></li>
+    <li><a href="#ia"><div class="toc-num">04</div>Information Architecture</a></li>
+    <li><a href="#modules"><div class="toc-num">05</div>Module Breakdown</a></li>
+    <li><a href="#reserve"><div class="toc-num">06</div>ACKO Reserve</a></li>
+    <li><a href="#flows"><div class="toc-num">07</div>User Flows</a></li>
+    <li><a href="#states"><div class="toc-num">08</div>User States</a></li>
+    <li><a href="#design"><div class="toc-num">09</div>Design System</a></li>
+    <li><a href="#metrics"><div class="toc-num">10</div>Success Metrics</a></li>
+  </ul>
+</nav>
+
+
+<!-- ================================ -->
+<!-- 01. THE PROBLEM -->
+<!-- ================================ -->
+<section class="doc-section" id="problem">
+  <div class="section-num">01</div>
+  <h2>The Problem</h2>
+  <p class="section-desc">Insurance apps have the worst engagement of any category. Users open them once a year to renew, then forget they exist.</p>
+
+  <div class="quote">"I only open my insurance app once a year to renew. Rest of the time, I forget it even exists."</div>
+
+  <h3>Why this matters</h3>
+  <p>Low engagement creates a vicious cycle: users don't understand their coverage, miss important deadlines (PUC, renewal, challans), avoid small claims to protect their NCB, and have zero relationship with the brand. When renewal comes, price becomes the only differentiator — there's no loyalty, no switching cost.</p>
+
+  <h3>Current reality</h3>
+  <table class="doc-table">
+    <tr><th>Metric</th><th>Current State</th><th>Industry Avg</th></tr>
+    <tr><td><strong>App opens / month</strong></td><td>0.8 (basically renewal month only)</td><td>~1 for insurance</td></tr>
+    <tr><td><strong>DAU / MAU ratio</strong></td><td>< 2%</td><td>20-30% for fintech</td></tr>
+    <tr><td><strong>Session duration</strong></td><td>< 45 seconds</td><td>3-5 min for fintech</td></tr>
+    <tr><td><strong>Feature awareness</strong></td><td>Users know 1-2 features</td><td>—</td></tr>
+    <tr><td><strong>NCB claims avoided</strong></td><td>60%+ avoid small claims</td><td>—</td></tr>
+  </table>
+
+  <h3>Root causes</h3>
+  <div class="two-col">
+    <div class="doc-card">
+      <div class="doc-card-header">
+        <div class="doc-card-icon" style="background:var(--red-soft)">🚫</div>
+        <div>
+          <div class="doc-card-title">No reason to return</div>
+          <div class="doc-card-subtitle">Zero utility between renewals</div>
+        </div>
+      </div>
+      <div class="doc-card-body">Insurance is "set and forget." The app provides no daily or weekly value. No status checks, no proactive alerts, nothing to monitor.</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-card-header">
+        <div class="doc-card-icon" style="background:var(--amber-soft)">😰</div>
+        <div>
+          <div class="doc-card-title">NCB fear</div>
+          <div class="doc-card-subtitle">Users avoid small claims</div>
+        </div>
+      </div>
+      <div class="doc-card-body">A ₹3,000 scratch repair costs ₹6,000+ in lost NCB discount. So users pay out of pocket and feel the insurance is wasted.</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-card-header">
+        <div class="doc-card-icon" style="background:var(--blue-soft)">🤷</div>
+        <div>
+          <div class="doc-card-title">Coverage confusion</div>
+          <div class="doc-card-subtitle">Users don't understand their policy</div>
+        </div>
+      </div>
+      <div class="doc-card-body">Users bought insurance because it's mandatory. They don't know what's covered, what add-ons they have, or what to do in an emergency.</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-card-header">
+        <div class="doc-card-icon" style="background:var(--pink-soft)">📅</div>
+        <div>
+          <div class="doc-card-title">Missed deadlines</div>
+          <div class="doc-card-subtitle">PUC, renewal, service</div>
+        </div>
+      </div>
+      <div class="doc-card-body">Users forget PUC expiry (₹10,000 fine), miss car service windows, and let health checkups lapse. No proactive system exists.</div>
+    </div>
+  </div>
+
+  <div class="highlight dark">
+    <div class="highlight-title">The core insight</div>
+    <div class="highlight-text">Users don't want to "manage insurance." They want their money to grow, their car to be sorted, and zero surprises. The app must provide practical, daily utility — not gamification or engagement tricks.</div>
+  </div>
+</section>
+
+
+<!-- ================================ -->
+<!-- 02. PERSONA -->
+<!-- ================================ -->
+<section class="doc-section" id="persona">
+  <div class="section-num">02</div>
+  <h2>User Persona</h2>
+  <p class="section-desc">Our primary user — the tech-savvy professional who owns a car and has insurance, but never opens the app.</p>
+
+  <div class="persona-mini">
+    <div class="persona-avatar">👨‍💼</div>
+    <div>
+      <div class="persona-name">Rahul Mehta</div>
+      <div class="persona-role">28 · Product Manager · Bangalore</div>
+      <div class="persona-tags">
+        <span class="persona-tag">🚗 Owns a Creta</span>
+        <span class="persona-tag">📱 Tech-savvy</span>
+        <span class="persona-tag">💰 Value-conscious</span>
+        <span class="persona-tag">⏰ Time-poor</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>His frustrations</h3>
+  <table class="doc-table">
+    <tr><th>Pain Point</th><th>What he says</th><th>Impact</th></tr>
+    <tr><td><strong>No reason to open</strong></td><td>"Insurance apps are useless between renewals"</td><td><span class="tag tag-red">High</span></td></tr>
+    <tr><td><strong>NCB fear</strong></td><td>"I'm scared to claim small dents — I'll lose my 50% discount"</td><td><span class="tag tag-red">High</span></td></tr>
+    <tr><td><strong>Missed deadlines</strong></td><td>"PUC expired last month, cop stopped me, ₹10,000 fine"</td><td><span class="tag tag-amber">Medium</span></td></tr>
+    <tr><td><strong>Coverage confusion</strong></td><td>"I don't know what my insurance actually covers"</td><td><span class="tag tag-amber">Medium</span></td></tr>
+  </table>
+
+  <h3>What he actually wants</h3>
+  <ul class="doc-list">
+    <li><strong>Peace of mind</strong> — Know his car and health are covered without thinking about it</li>
+    <li><strong>Save money effortlessly</strong> — Earn rewards, get discounts, protect his NCB</li>
+    <li><strong>One app for car stuff</strong> — FASTag, challans, PUC, service — not 5 different apps</li>
+    <li><strong>Feel smart for being a good customer</strong> — Rewarded for being claim-free, not penalized</li>
+  </ul>
+
+  <h3>Apps he loves and why</h3>
+  <table class="doc-table">
+    <tr><th>App</th><th>Why he opens it</th><th>Frequency</th><th>What we can learn</th></tr>
+    <tr><td><strong>CRED</strong></td><td>Pay bills, earn rewards</td><td>Weekly</td><td>Rewards for good behavior work</td></tr>
+    <tr><td><strong>Groww</strong></td><td>Check portfolio, SIP</td><td>Daily</td><td>"My money is growing" is addictive</td></tr>
+    <tr><td><strong>PhonePe</strong></td><td>Payments, bills, FASTag</td><td>Daily</td><td>Utility drives daily opens</td></tr>
+    <tr><td><strong>Spotify</strong></td><td>Music while commuting</td><td>Daily</td><td>Habit, not decision</td></tr>
+  </table>
+
+  <h3>A day in Rahul's life (with ACKO Home)</h3>
+  <table class="doc-table">
+    <tr><th>Time</th><th>What happens</th></tr>
+    <tr><td><strong>8:30 AM</strong></td><td>Opens ACKO. Sees "All good this week" — PUC expiring in 18 days. Taps to book renewal for the weekend.</td></tr>
+    <tr><td><strong>9:15 AM</strong></td><td>Gets on the highway, FASTag auto-debits. Later checks balance — ₹847 remaining, about 12 tolls.</td></tr>
+    <tr><td><strong>1:00 PM</strong></td><td>Tells colleague about Reserve: "My insurance app pays for car repairs without touching my NCB."</td></tr>
+    <tr><td><strong>6:30 PM</strong></td><td>Gets a parking scratch. Opens ACKO, taps File Claim, sees the Reserve option — pays ₹800 from Reserve. NCB safe.</td></tr>
+  </table>
+</section>
+
+
+<!-- ================================ -->
+<!-- 03. THE SOLUTION -->
+<!-- ================================ -->
+<section class="doc-section" id="solution">
+  <div class="section-num">03</div>
+  <h2>The Solution</h2>
+  <p class="section-desc">A utility-first home screen where every element answers a real question the user has when opening the app.</p>
+
+  <div class="highlight purple">
+    <div class="highlight-title">Design principle</div>
+    <div class="highlight-text">Every module on the home screen must answer one of four questions: "Is everything OK?", "What can I do right now?", "What's coming up?", or "Where's my stuff?" If it doesn't answer any of these, it doesn't belong on the home screen.</div>
+  </div>
+
+  <h3>What we removed (and why)</h3>
+  <table class="doc-table">
+    <tr><th>Element</th><th>Why removed</th><th>Where it went</th></tr>
+    <tr><td><strong>Resale value banner</strong></td><td>Not actionable or urgent. Engagement bait.</td><td>Removed entirely — can be a push notification</td></tr>
+    <tr><td><strong>Reward card (200 bonus pts)</strong></td><td>One-time event. Doesn't need permanent home space.</td><td>Push notification + in-app toast</td></tr>
+    <tr><td><strong>Tax tip</strong></td><td>Only relevant Jan–Mar. Noise the other 9 months.</td><td>Seasonal notification during tax season</td></tr>
+    <tr><td><strong>Daily earnings animation</strong></td><td>Gamification gimmick. Adds complexity without utility.</td><td>Inside Reserve detail modal</td></tr>
+    <tr><td><strong>Streak bar + milestone hint</strong></td><td>Takes half the screen for engagement mechanics, not utility.</td><td>Can be explored inside Reserve</td></tr>
+    <tr><td><strong>Health checkup (83 days)</strong></td><td>Too far away. Creates noise in the timeline.</td><td>Appears when within 30 days</td></tr>
+  </table>
+
+  <h3>What we added (and why)</h3>
+  <table class="doc-table">
+    <tr><th>Element</th><th>Why added</th><th>User question it answers</th></tr>
+    <tr><td><strong>Quick Actions row</strong></td><td>The #1 missing utility — things you'd actually open an insurance app for</td><td>"What can I do right now?"</td></tr>
+    <tr><td><strong>File Claim action</strong></td><td>Core insurance function was completely absent from home</td><td>"I just had an accident, what do I do?"</td></tr>
+    <tr><td><strong>Roadside Help action</strong></td><td>Emergency access was buried. Now it's 1 tap away.</td><td>"My car broke down, help!"</td></tr>
+    <tr><td><strong>Documents action</strong></td><td>Downloading policy PDF was not discoverable</td><td>"Where's my policy document?"</td></tr>
+  </table>
+</section>
+
+
+<!-- ================================ -->
+<!-- 04. INFORMATION ARCHITECTURE -->
+<!-- ================================ -->
+<section class="doc-section" id="ia">
+  <div class="section-num">04</div>
+  <h2>Information Architecture</h2>
+  <p class="section-desc">The home screen follows a strict hierarchy based on user intent priority.</p>
+
+  <h3>Home screen hierarchy</h3>
+  <div class="flow">
+    <div class="flow-step" style="background:var(--green-soft);border-color:var(--green)">Status Card<br><small style="color:var(--text-3)">Is everything OK?</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" style="background:var(--red-soft);border-color:var(--red)">Quick Actions<br><small style="color:var(--text-3)">What can I do?</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" style="background:var(--amber-soft);border-color:var(--amber)">Coming Up<br><small style="color:var(--text-3)">What's next?</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" style="background:var(--purple-soft);border-color:var(--purple)">Reserve<br><small style="color:var(--text-3)">My savings</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" style="background:var(--blue-soft);border-color:var(--blue)">Policies<br><small style="color:var(--text-3)">My stuff</small></div>
+  </div>
+
+  <h3>Navigation structure</h3>
+  <table class="doc-table">
+    <tr><th>Tab</th><th>Purpose</th><th>Content</th></tr>
+    <tr><td><strong>Home</strong> (center, active)</td><td>Dashboard — daily check-in</td><td>Status, actions, calendar, reserve, policies</td></tr>
+    <tr><td><strong>Shop</strong> (left)</td><td>Buy new insurance</td><td>Car, bike, health, travel products</td></tr>
+    <tr><td><strong>Support</strong> (right)</td><td>Get help</td><td>Chat, call, ambulance</td></tr>
+  </table>
+
+  <h3>Modal depth</h3>
+  <p>Every card and action on the home screen opens a bottom-sheet modal. This keeps the user in context while providing detail.</p>
+
+  <table class="doc-table">
+    <tr><th>Trigger</th><th>Modal</th><th>Key actions inside</th></tr>
+    <tr><td>Status check → FASTag</td><td>FASTag Modal</td><td>See balance, recharge from Reserve</td></tr>
+    <tr><td>Status check → Challans</td><td>Challan Modal</td><td>See status, pay from Reserve</td></tr>
+    <tr><td>Status check → PUC</td><td>PUC Modal</td><td>See expiry, book renewal</td></tr>
+    <tr><td>Quick Action → File Claim</td><td>Claim Modal</td><td>Step-by-step guide, start claim</td></tr>
+    <tr><td>Quick Action → Roadside Help</td><td>Emergency Modal</td><td>Ambulance, tow truck, on-spot repair</td></tr>
+    <tr><td>Quick Action → Documents</td><td>Docs Modal</td><td>Download/share all policy PDFs</td></tr>
+    <tr><td>Reserve card tap</td><td>Reserve Modal</td><td>Balance detail, spend options, history</td></tr>
+    <tr><td>Coming Up → Service</td><td>Service Modal</td><td>What's included, book service</td></tr>
+  </table>
+</section>
+
+
+<!-- ================================ -->
+<!-- 05. MODULE BREAKDOWN -->
+<!-- ================================ -->
+<section class="doc-section" id="modules">
+  <div class="section-num">05</div>
+  <h2>Module Breakdown</h2>
+  <p class="section-desc">Each module on the home screen, its purpose, content, and behavior.</p>
+
+  <div class="module">
+    <div class="module-order">1</div>
+    <div class="module-info">
+      <div class="module-name">Status Card</div>
+      <div class="module-question">Answers: "Is everything OK?"</div>
+      <div class="module-desc">
+        Green gradient card showing the overall health of the user's car and insurance. Auto-checks challans, policy status, FASTag balance, and PUC expiry on every app open. Each check is a tappable pill that opens the relevant modal.
+        <br><br>
+        <strong>States:</strong> All green (everything OK), amber dot (attention needed, e.g. PUC expiring), red dot (urgent action, e.g. expired PUC or pending challan).
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-order">2</div>
+    <div class="module-info">
+      <div class="module-name">Quick Actions</div>
+      <div class="module-question">Answers: "What can I do right now?"</div>
+      <div class="module-desc">
+        4-column grid of the most common insurance actions. These are the things users would actually open an insurance app for — filing a claim, getting roadside help, recharging FASTag, or downloading documents.
+        <br><br>
+        <strong>Items:</strong> File Claim (red), Roadside Help (amber), FASTag (purple), Documents (blue). Each opens a purpose-built modal.
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-order">3</div>
+    <div class="module-info">
+      <div class="module-name">Coming Up</div>
+      <div class="module-question">Answers: "What's next on my calendar?"</div>
+      <div class="module-desc">
+        Chronological list of upcoming deadlines and events — PUC renewal, car service, insurance renewal. Only shows items within a relevant time window (roughly 45 days). Each item has a date block, description, and action tag (Book, or countdown).
+        <br><br>
+        <strong>Rule:</strong> Items > 60 days away don't appear. They surface when they become actionable.
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-order">4</div>
+    <div class="module-info">
+      <div class="module-name">ACKO Reserve</div>
+      <div class="module-question">Answers: "How's my savings?"</div>
+      <div class="module-desc">
+        Minimal dark card showing Reserve balance and monthly growth. One tap opens the full Reserve modal with detailed breakdown (premiums, points, interest), spending options (FASTag, challans, car service, medicines, lab tests, repairs), and how-it-works explainer.
+        <br><br>
+        <strong>Home card shows:</strong> Balance + monthly growth only. No rate, no stats, no gamification. Simplicity is key.
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module-order">5</div>
+    <div class="module-info">
+      <div class="module-name">Your Policies</div>
+      <div class="module-question">Answers: "Where's my stuff?"</div>
+      <div class="module-desc">
+        List of all active policies with vehicle/type, coverage level, NCB percentage, and status. Tapping opens policy details. The "+ Add" link lets users add new policies.
+        <br><br>
+        <strong>Shows:</strong> Policy name, type (comprehensive), NCB %, active status. Simple list — no cards within cards.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================ -->
+<!-- 06. ACKO RESERVE -->
+<!-- ================================ -->
+<section class="doc-section" id="reserve">
+  <div class="section-num">06</div>
+  <h2>ACKO Reserve</h2>
+  <p class="section-desc">A digital savings pot that grows automatically from insurance premiums, earns interest, and can be used for car expenses without losing NCB.</p>
+
+  <div class="highlight green">
+    <div class="highlight-title">The key innovation</div>
+    <div class="highlight-text">Pay for small repairs, FASTag, challans, and car service from your Reserve — without filing a claim. Your NCB stays protected. This solves the #1 pain point: "I'm scared to use my insurance for small things."</div>
+  </div>
+
+  <h3>How money enters Reserve</h3>
+  <table class="doc-table">
+    <tr><th>Source</th><th>How it works</th><th>Example</th></tr>
+    <tr><td><strong>Premium Deposit</strong></td><td>10% of every insurance premium automatically goes to Reserve</td><td>Pay ₹12,000 premium → ₹1,200 to Reserve</td></tr>
+    <tr><td><strong>Points Conversion</strong></td><td>Convert earned points to Reserve money (with bonus tiers)</td><td>Convert 1,000 pts → ₹110 (+10% bonus)</td></tr>
+    <tr><td><strong>Interest Earned</strong></td><td>Reserve balance earns 6.8% annual interest, calculated daily</td><td>₹10,000 balance → ~₹1.86/day</td></tr>
+  </table>
+
+  <h3>Where Reserve money can be used</h3>
+  <table class="doc-table">
+    <tr><th>Use Case</th><th>Description</th><th>NCB Impact</th></tr>
+    <tr><td><strong>FASTag Recharge</strong></td><td>Top up FASTag directly from Reserve</td><td><span class="tag tag-green">Protected</span></td></tr>
+    <tr><td><strong>Pay Challans</strong></td><td>Pay traffic fines from Reserve</td><td><span class="tag tag-green">Protected</span></td></tr>
+    <tr><td><strong>Car Repairs</strong></td><td>Minor dents, scratches, windshield</td><td><span class="tag tag-green">Protected</span></td></tr>
+    <tr><td><strong>Car Service</strong></td><td>Routine maintenance, oil change</td><td><span class="tag tag-green">Protected</span></td></tr>
+    <tr><td><strong>Medicines</strong></td><td>Pharmacy, health checkups</td><td>N/A</td></tr>
+    <tr><td><strong>Lab Tests</strong></td><td>Blood work, diagnostic tests</td><td>N/A</td></tr>
+  </table>
+
+  <h3>Why NCB protection matters</h3>
+  <p>NCB (No Claim Bonus) is a discount on insurance premium for every claim-free year. Filing even one small claim resets it to 0%.</p>
+
+  <table class="doc-table">
+    <tr><th>Claim-Free Years</th><th>NCB Discount</th><th>Savings on ₹12,000 premium</th></tr>
+    <tr><td>1 year</td><td>20%</td><td>₹2,400</td></tr>
+    <tr><td>2 years</td><td>25%</td><td>₹3,000</td></tr>
+    <tr><td>3 years</td><td>35%</td><td>₹4,200</td></tr>
+    <tr><td>4 years</td><td>45%</td><td>₹5,400</td></tr>
+    <tr><td>5+ years</td><td>50%</td><td>₹6,000</td></tr>
+  </table>
+
+  <div class="highlight amber">
+    <div class="highlight-title">The math that drives user behavior</div>
+    <div class="highlight-text">A ₹3,000 scratch repair costs ₹6,000+ in lost NCB over the next 5 years. So users pay out of pocket and feel their insurance is wasted. ACKO Reserve eliminates this dilemma: pay from Reserve, no claim filed, NCB safe.</div>
+  </div>
+
+  <h3>How to earn points</h3>
+  <table class="doc-table">
+    <tr><th>Action</th><th>Points</th><th>Frequency</th></tr>
+    <tr><td><strong>Buy/renew insurance</strong></td><td>500 pts</td><td>Per policy</td></tr>
+    <tr><td><strong>Claim-free month</strong></td><td>50 pts</td><td>Monthly</td></tr>
+    <tr><td><strong>6 months claim-free bonus</strong></td><td>200 pts</td><td>Twice/year</td></tr>
+    <tr><td><strong>FASTag always topped up</strong></td><td>25 pts</td><td>Monthly</td></tr>
+    <tr><td><strong>Refer a friend (they buy)</strong></td><td>300 pts</td><td>Per referral</td></tr>
+    <tr><td><strong>Policy anniversary</strong></td><td>100 pts</td><td>Yearly</td></tr>
+  </table>
+
+  <h3>Points to Reserve conversion tiers</h3>
+  <table class="doc-table">
+    <tr><th>Points</th><th>Reserve Value</th><th>Bonus</th><th>Per Point</th></tr>
+    <tr><td>500 pts</td><td>₹50</td><td>—</td><td>₹0.10</td></tr>
+    <tr><td>1,000 pts</td><td>₹110</td><td><span class="tag tag-green">+10%</span></td><td>₹0.11</td></tr>
+    <tr><td>2,500 pts</td><td>₹300</td><td><span class="tag tag-blue">+20%</span></td><td>₹0.12</td></tr>
+    <tr><td>5,000 pts</td><td>₹650</td><td><span class="tag tag-purple">+30%</span></td><td>₹0.13</td></tr>
+  </table>
+
+  <div class="highlight blue">
+    <div class="highlight-title">Tiered conversion encourages saving</div>
+    <div class="highlight-text">Users who save up points for higher tiers get 30% more value. This creates a natural reason to wait and accumulate — increasing time spent thinking about ACKO.</div>
+  </div>
+
+  <h3>Home screen vs. modal treatment</h3>
+  <table class="doc-table">
+    <tr><th>Information</th><th>Home screen</th><th>Reserve modal</th></tr>
+    <tr><td>Balance</td><td><span class="tag tag-green">Shown</span></td><td><span class="tag tag-green">Shown</span></td></tr>
+    <tr><td>Monthly growth</td><td><span class="tag tag-green">Shown</span></td><td><span class="tag tag-green">Shown</span></td></tr>
+    <tr><td>Premium / Points / Interest breakdown</td><td>Hidden</td><td><span class="tag tag-green">Shown</span></td></tr>
+    <tr><td>Interest rate (6.8% p.a.)</td><td>Hidden</td><td><span class="tag tag-green">Shown</span></td></tr>
+    <tr><td>Spending options grid</td><td>Hidden</td><td><span class="tag tag-green">Shown</span></td></tr>
+    <tr><td>How it works explainer</td><td>Hidden</td><td><span class="tag tag-green">Shown</span></td></tr>
+    <tr><td>Add money / History</td><td>Hidden</td><td><span class="tag tag-green">Shown</span></td></tr>
+  </table>
+</section>
+
+
+<!-- ================================ -->
+<!-- 07. USER FLOWS -->
+<!-- ================================ -->
+<section class="doc-section" id="flows">
+  <div class="section-num">07</div>
+  <h2>User Flows</h2>
+  <p class="section-desc">Key user journeys through the home screen.</p>
+
+  <h3>Flow 1: Daily check-in</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Open app</div><div class="step-desc">User sees the Status Card — "All good this week" with green dots on all checks.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Glance at upcoming</div><div class="step-desc">Sees PUC renewal in 18 days — makes a mental note or taps to book now.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Check Reserve</div><div class="step-desc">Sees ₹12,847 balance, +₹68 this month. Everything is growing. Closes app.</div></div></div>
+  </div>
+  <p><strong>Time spent:</strong> ~15 seconds. <strong>Value delivered:</strong> Peace of mind.</p>
+
+  <h3>Flow 2: Small car repair (NCB-safe)</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Something happens</div><div class="step-desc">Parking scratch, minor dent, cracked windshield wiper.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Open app → File Claim</div><div class="step-desc">Quick Action row is right there. Taps "File Claim".</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Sees Reserve suggestion</div><div class="step-desc">Modal shows: "Small repair? Pay from your ACKO Reserve — your NCB stays protected."</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Pays from Reserve</div><div class="step-desc">₹800 deducted from Reserve. No claim filed. NCB intact. User feels smart.</div></div></div>
+  </div>
+
+  <h3>Flow 3: Emergency — car breakdown</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Car breaks down</div><div class="step-desc">Flat tyre, battery dead, engine overheating on the highway.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Open app → Roadside Help</div><div class="step-desc">One tap from the Quick Actions row. No searching through menus.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Choose help type</div><div class="step-desc">Tow truck, on-spot repair, or ambulance. Each with estimated arrival time.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Help dispatched</div><div class="step-desc">Success confirmation with live tracking. Free with policy.</div></div></div>
+  </div>
+
+  <h3>Flow 4: FASTag recharge</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Check balance</div><div class="step-desc">Status card shows "FASTag ₹847" — or user taps FASTag quick action.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Select amount</div><div class="step-desc">Choose ₹200, ₹500, or ₹1,000. Default highlighted.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Pay from Reserve</div><div class="step-desc">One button: "Pay ₹500 from Reserve." NCB protected.</div></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-content"><div class="step-title">Done</div><div class="step-desc">Success screen. New balance shown. 10-second flow.</div></div></div>
+  </div>
+</section>
+
+
+<!-- ================================ -->
+<!-- 08. USER STATES -->
+<!-- ================================ -->
+<section class="doc-section" id="states">
+  <div class="section-num">08</div>
+  <h2>User States</h2>
+  <p class="section-desc">The home screen adapts based on the user's profile completeness and policy status.</p>
+
+  <table class="doc-table">
+    <tr><th>State</th><th>Who</th><th>Home screen changes</th></tr>
+    <tr>
+      <td><strong>Anonymous</strong><br><span class="tag tag-blue">New user</span></td>
+      <td>Just downloaded the app, no policies yet</td>
+      <td>
+        Status card → "Get protected" prompt<br>
+        Quick Actions → Explore plans, Get quote<br>
+        No Reserve, no policies section<br>
+        Coming Up → empty, replaced by benefits overview
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Partial Profile</strong><br><span class="tag tag-amber">One policy</span></td>
+      <td>Has one policy (e.g. car), no health</td>
+      <td>
+        Status card → Shows checks for owned vehicle only<br>
+        Quick Actions → Full set visible<br>
+        Reserve → Shown with actual balance<br>
+        Coming Up → Only relevant items<br>
+        Cross-sell nudge for health insurance (subtle, not aggressive)
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Full Profile</strong><br><span class="tag tag-green">Multiple policies</span></td>
+      <td>Car + health, or car + bike + health</td>
+      <td>
+        Full home screen as designed<br>
+        All status checks active<br>
+        All upcoming events shown<br>
+        Reserve with higher balance from multiple premiums
+      </td>
+    </tr>
+  </table>
+
+  <h3>Status card states</h3>
+  <table class="doc-table">
+    <tr><th>State</th><th>Appearance</th><th>Trigger</th></tr>
+    <tr><td><strong>All good</strong></td><td>Green gradient, check icon, "All good this week"</td><td>No issues detected</td></tr>
+    <tr><td><strong>Attention needed</strong></td><td>Amber dot on relevant check pill</td><td>PUC expiring < 30 days, FASTag low (< ₹200)</td></tr>
+    <tr><td><strong>Urgent</strong></td><td>Red dot on relevant check pill, card tint shifts</td><td>PUC expired, pending challan, policy lapsed</td></tr>
+  </table>
+</section>
+
+
+<!-- ================================ -->
+<!-- 09. DESIGN SYSTEM -->
+<!-- ================================ -->
+<section class="doc-section" id="design">
+  <div class="section-num">09</div>
+  <h2>Design System</h2>
+  <p class="section-desc">Visual language, typography, color palette, and component patterns.</p>
+
+  <h3>Typography</h3>
+  <table class="doc-table">
+    <tr><th>Use</th><th>Font</th><th>Weight</th><th>Size</th></tr>
+    <tr><td><strong>Logo / primary heading</strong></td><td>Euclid Circular B</td><td>700 (Bold)</td><td>26px</td></tr>
+    <tr><td><strong>Section titles</strong></td><td>Euclid Circular B</td><td>600 (Semibold)</td><td>17–18px</td></tr>
+    <tr><td><strong>Card titles</strong></td><td>Euclid Circular B</td><td>600 (Semibold)</td><td>14–16px</td></tr>
+    <tr><td><strong>Body text</strong></td><td>Euclid Circular B</td><td>400–500</td><td>13–14px</td></tr>
+    <tr><td><strong>Labels & tags</strong></td><td>Euclid Circular B</td><td>500–600</td><td>11–12px</td></tr>
+  </table>
+
+  <h3>Color palette</h3>
+  <table class="doc-table">
+    <tr><th>Color</th><th>Hex</th><th>Usage</th></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#0A0A0A;vertical-align:middle;margin-right:8px"></span><strong>Text Primary</strong></td><td>#0A0A0A</td><td>Headings, primary content</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#64748B;vertical-align:middle;margin-right:8px"></span><strong>Text Secondary</strong></td><td>#64748B</td><td>Descriptions, metadata</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#10B981;vertical-align:middle;margin-right:8px"></span><strong>Green</strong></td><td>#10B981</td><td>Success, active, growth, primary CTAs</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#7C3AED;vertical-align:middle;margin-right:8px"></span><strong>Purple</strong></td><td>#7C3AED</td><td>Brand accent, links, secondary CTAs</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#3B82F6;vertical-align:middle;margin-right:8px"></span><strong>Blue</strong></td><td>#3B82F6</td><td>Informational, service, car icon</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#F59E0B;vertical-align:middle;margin-right:8px"></span><strong>Amber</strong></td><td>#F59E0B</td><td>Warning, attention needed</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#EF4444;vertical-align:middle;margin-right:8px"></span><strong>Red</strong></td><td>#EF4444</td><td>Urgent, emergency, danger</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#EC4899;vertical-align:middle;margin-right:8px"></span><strong>Pink</strong></td><td>#EC4899</td><td>Health insurance</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#1A1A2E;vertical-align:middle;margin-right:8px"></span><strong>Dark</strong></td><td>#1A1A2E → #16213E</td><td>Reserve card, nav bar</td></tr>
+  </table>
+
+  <h3>Component patterns</h3>
+  <table class="doc-table">
+    <tr><th>Component</th><th>Border Radius</th><th>Shadow</th><th>Pattern</th></tr>
+    <tr><td><strong>Status Card</strong></td><td>20px</td><td>None (gradient BG)</td><td>Full-width, gradient background</td></tr>
+    <tr><td><strong>Quick Action</strong></td><td>16px</td><td>0 1px 3px rgba(0,0,0,0.03)</td><td>Icon + label, tappable</td></tr>
+    <tr><td><strong>Calendar Item</strong></td><td>16px</td><td>0 1px 3px rgba(0,0,0,0.03)</td><td>Date block + content + action tag</td></tr>
+    <tr><td><strong>Reserve Peek</strong></td><td>18px</td><td>Hover: 0 8px 24px rgba(0,0,0,0.12)</td><td>Dark gradient, compact row</td></tr>
+    <tr><td><strong>Policy Item</strong></td><td>16px</td><td>0 1px 3px rgba(0,0,0,0.03)</td><td>Icon + content + chevron</td></tr>
+    <tr><td><strong>Modal</strong></td><td>28px 28px 0 0</td><td>—</td><td>Bottom sheet, drag handle, slide-up</td></tr>
+    <tr><td><strong>Primary Button</strong></td><td>14px</td><td>—</td><td>Green gradient, full-width</td></tr>
+    <tr><td><strong>Nav Bar</strong></td><td>0</td><td>—</td><td>Full-width dark (#121212), 3 items</td></tr>
+  </table>
+
+  <h3>Spacing system</h3>
+  <table class="doc-table">
+    <tr><th>Context</th><th>Value</th></tr>
+    <tr><td>Page horizontal padding</td><td>20px</td></tr>
+    <tr><td>Between modules</td><td>16–24px</td></tr>
+    <tr><td>Card internal padding</td><td>14–20px</td></tr>
+    <tr><td>List item gap</td><td>10px</td></tr>
+    <tr><td>Bottom nav height</td><td>70px + 14px indicator</td></tr>
+    <tr><td>Content bottom padding</td><td>110px (clears nav)</td></tr>
+  </table>
+</section>
+
+
+<!-- ================================ -->
+<!-- 10. SUCCESS METRICS -->
+<!-- ================================ -->
+<section class="doc-section" id="metrics">
+  <div class="section-num">10</div>
+  <h2>Success Metrics</h2>
+  <p class="section-desc">How we'll measure whether the redesign achieves its goals.</p>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-value">5x</div><div class="metric-label">Monthly app opens</div></div>
+    <div class="metric"><div class="metric-value">30s</div><div class="metric-label">Avg session time</div></div>
+    <div class="metric"><div class="metric-value">40%</div><div class="metric-label">Reserve adoption</div></div>
+    <div class="metric"><div class="metric-value">+15%</div><div class="metric-label">Renewal rate</div></div>
+  </div>
+
+  <h3>Primary metrics</h3>
+  <table class="doc-table">
+    <tr><th>Metric</th><th>Current</th><th>Target (6 months)</th><th>How we measure</th></tr>
+    <tr><td><strong>App opens / month / user</strong></td><td>0.8</td><td>4–5</td><td>Analytics — unique sessions</td></tr>
+    <tr><td><strong>DAU / MAU ratio</strong></td><td>< 2%</td><td>8–10%</td><td>Analytics — daily vs monthly actives</td></tr>
+    <tr><td><strong>Quick Action usage</strong></td><td>N/A (new)</td><td>30% of sessions</td><td>Tap tracking on quick action buttons</td></tr>
+    <tr><td><strong>Reserve adoption</strong></td><td>N/A (new)</td><td>40% of eligible users</td><td>Users with > ₹0 Reserve balance</td></tr>
+    <tr><td><strong>Reserve spend events</strong></td><td>N/A (new)</td><td>2 per user / quarter</td><td>FASTag, challan, service payments via Reserve</td></tr>
+    <tr><td><strong>Renewal conversion</strong></td><td>Baseline</td><td>+15% improvement</td><td>Users who renew vs. lapse</td></tr>
+  </table>
+
+  <h3>Secondary metrics</h3>
+  <table class="doc-table">
+    <tr><th>Metric</th><th>Target</th><th>Why it matters</th></tr>
+    <tr><td><strong>Status card interaction rate</strong></td><td>60% of sessions</td><td>Users find the health check useful</td></tr>
+    <tr><td><strong>PUC/Service booking via app</strong></td><td>25% of eligible users</td><td>Validates "Coming Up" as a utility driver</td></tr>
+    <tr><td><strong>Document downloads</strong></td><td>20% of users / month</td><td>Validates the Documents quick action</td></tr>
+    <tr><td><strong>NPS improvement</strong></td><td>+10 points</td><td>Users perceive more value from the app</td></tr>
+    <tr><td><strong>Cross-sell click-through</strong></td><td>5% of partial-profile users</td><td>Users discover new products organically</td></tr>
+  </table>
+
+  <div class="highlight green">
+    <div class="highlight-title">North Star Metric</div>
+    <div class="highlight-text">Weekly Active Users (WAU). If the home screen is genuinely useful, users will open it at least once a week to check status, see upcoming events, or interact with Reserve. WAU directly predicts renewal rates, cross-sell readiness, and long-term retention.</div>
+  </div>
+
+  <h3>Experiment plan</h3>
+  <table class="doc-table">
+    <tr><th>Phase</th><th>Duration</th><th>What we test</th><th>Success criteria</th></tr>
+    <tr><td><strong>Phase 1: Status + Actions</strong></td><td>4 weeks</td><td>Status card + Quick Actions only (no Reserve)</td><td>2x app opens, 20% quick action usage</td></tr>
+    <tr><td><strong>Phase 2: + Coming Up</strong></td><td>4 weeks</td><td>Add Calendar module</td><td>15% PUC/Service bookings via app</td></tr>
+    <tr><td><strong>Phase 3: + Reserve</strong></td><td>8 weeks</td><td>Full home screen with Reserve</td><td>30% Reserve adoption, 4x app opens</td></tr>
+  </table>
+</section>
+
+</div>
+
+<div class="doc-footer">
+  ACKO Home — Product Document v1.0 — March 2026<br>
+  Confidential — For internal use only
+</div>
+
+</body>
+</html>

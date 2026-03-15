@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACKO Home — User Persona</title>
+<link href="https://fonts.googleapis.com/css2?family=Euclid+Circular+B:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Euclid Circular B', -apple-system, sans-serif;
+    background: #F8F8FA;
+    color: #1A1A2E;
+    line-height: 1.6;
+    padding: 40px 20px 80px;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .page-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #7C3AED;
+    background: rgba(124, 58, 237, 0.08);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .page-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin-bottom: 8px;
+  }
+
+  .page-subtitle {
+    font-size: 15px;
+    color: #6B7280;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Profile Card */
+  .profile-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    margin-bottom: 32px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #7C3AED, #5B21B6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    flex-shrink: 0;
+  }
+
+  .profile-info h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .profile-info .role {
+    font-size: 14px;
+    color: #6B7280;
+    margin-bottom: 12px;
+  }
+
+  .profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .profile-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: #F3F4F6;
+    color: #4B5563;
+  }
+
+  /* Section */
+  .section {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .label-purple { color: #7C3AED; }
+  .label-red { color: #EF4444; }
+  .label-green { color: #10B981; }
+  .label-blue { color: #3B82F6; }
+  .label-amber { color: #D97706; }
+  .label-gray { color: #6B7280; }
+
+  /* Quote */
+  .quote {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1A1A2E;
+    font-style: italic;
+    padding: 20px 0 20px 24px;
+    border-left: 3px solid #7C3AED;
+    line-height: 1.5;
+  }
+
+  /* List items */
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .item-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  .item-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .icon-red { background: rgba(239, 68, 68, 0.08); }
+  .icon-green { background: rgba(16, 185, 129, 0.08); }
+  .icon-blue { background: rgba(59, 130, 246, 0.08); }
+  .icon-amber { background: rgba(217, 119, 6, 0.08); }
+
+  /* Day in life */
+  .day-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .day-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  .day-item:last-child { border-bottom: none; }
+
+  .day-time {
+    font-size: 13px;
+    font-weight: 600;
+    color: #9CA3AF;
+    width: 60px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .day-text {
+    font-size: 15px;
+    color: #374151;
+  }
+
+  .day-emoji {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Two column grid */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* Behavior meter */
+  .meter {
+    margin-bottom: 18px;
+  }
+
+  .meter:last-child { margin-bottom: 0; }
+
+  .meter-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .meter-label {
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+  }
+
+  .meter-value {
+    font-size: 13px;
+    color: #9CA3AF;
+    font-weight: 500;
+  }
+
+  .meter-track {
+    height: 6px;
+    background: #F3F4F6;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+
+  .fill-purple { background: #7C3AED; }
+  .fill-green { background: #10B981; }
+  .fill-red { background: #EF4444; }
+  .fill-blue { background: #3B82F6; }
+  .fill-amber { background: #D97706; }
+
+  /* App grid */
+  .app-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .app-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #F9FAFB;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .app-item span:first-child { font-size: 20px; }
+
+  /* Success metrics */
+  .metric-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  .metric-row:last-child { border-bottom: none; }
+
+  .metric-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #7C3AED;
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .metric-desc {
+    font-size: 14px;
+    color: #6B7280;
+  }
+
+  .metric-desc strong {
+    color: #1A1A2E;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: #9CA3AF;
+  }
+
+  @media (max-width: 600px) {
+    .profile-card { flex-direction: column; text-align: center; padding: 24px; }
+    .profile-tags { justify-content: center; }
+    .two-col { grid-template-columns: 1fr; }
+    .page-title { font-size: 26px; }
+    .avatar { width: 80px; height: 80px; font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="page-tag">User Persona</div>
+    <h1 class="page-title">ACKO Home App</h1>
+    <p class="page-subtitle">Who are we designing for and why do they need this?</p>
+  </div>
+
+  <!-- Profile -->
+  <div class="profile-card">
+    <div class="avatar">👨‍💼</div>
+    <div class="profile-info">
+      <h2>Rahul Mehta</h2>
+      <div class="role">28 · Product Manager · Bangalore</div>
+      <div class="profile-tags">
+        <span class="profile-tag">🚗 Owns a Creta</span>
+        <span class="profile-tag">📱 Tech-savvy</span>
+        <span class="profile-tag">💰 Value-conscious</span>
+        <span class="profile-tag">⏰ Time-poor</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote -->
+  <div class="section">
+    <div class="quote">"I only open my insurance app once a year to renew. Rest of the time, I forget it even exists."</div>
+  </div>
+
+  <!-- Two column: Bio + App Usage -->
+  <div class="two-col">
+    <div class="section">
+      <div class="section-label label-purple">Who is Rahul?</div>
+      <ul class="item-list">
+        <li>
+          <div class="item-icon icon-blue">🏠</div>
+          <span>Lives in a rented flat, owns one car, and commutes daily</span>
+        </li>
+        <li>
+          <div class="item-icon icon-green">💳</div>
+          <span>Uses CRED, Groww, and PhonePe daily — loves apps that reward him</span>
+        </li>
+        <li>
+          <div class="item-icon icon-amber">📋</div>
+          <span>Has car insurance + basic health cover from ACKO</span>
+        </li>
+        <li>
+          <div class="item-icon icon-blue">🧠</div>
+          <span>Smart with money but lazy with paperwork and renewals</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-label label-blue">Apps he loves & why</div>
+      <div class="app-grid">
+        <div class="app-item"><span>💳</span> CRED — rewards</div>
+        <div class="app-item"><span>📈</span> Groww — growth</div>
+        <div class="app-item"><span>📱</span> PhonePe — utility</div>
+        <div class="app-item"><span>🎵</span> Spotify — habit</div>
+      </div>
+      <div style="margin-top:18px">
+        <div class="meter">
+          <div class="meter-header">
+            <span class="meter-label">Opens finance apps daily</span>
+            <span class="meter-value">High</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-green" style="width:85%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-header">
+            <span class="meter-label">Opens insurance app</span>
+            <span class="meter-value">Almost never</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-red" style="width:8%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pain Points -->
+  <div class="section">
+    <div class="section-label label-red">His frustrations</div>
+    <ul class="item-list">
+      <li>
+        <div class="item-icon icon-red">😤</div>
+        <span><strong>"Insurance apps are useless between renewals"</strong> — No reason to open, nothing to do there</span>
+      </li>
+      <li>
+        <div class="item-icon icon-red">😰</div>
+        <span><strong>"I'm scared to claim small dents"</strong> — Losing 50% NCB discount on a ₹3,000 scratch doesn't make sense</span>
+      </li>
+      <li>
+        <div class="item-icon icon-red">🤷</div>
+        <span><strong>"I forget important dates"</strong> — PUC expired last month, didn't know until a cop stopped him</span>
+      </li>
+      <li>
+        <div class="item-icon icon-red">😑</div>
+        <span><strong>"I don't know what my insurance actually covers"</strong> — Bought it, filed it away, never looked again</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Goals -->
+  <div class="section">
+    <div class="section-label label-green">What he actually wants</div>
+    <ul class="item-list">
+      <li>
+        <div class="item-icon icon-green">✅</div>
+        <span><strong>Peace of mind</strong> — Know his car and health are covered without thinking about it</span>
+      </li>
+      <li>
+        <div class="item-icon icon-green">✅</div>
+        <span><strong>Save money effortlessly</strong> — Earn rewards, get discounts, protect his NCB</span>
+      </li>
+      <li>
+        <div class="item-icon icon-green">✅</div>
+        <span><strong>One app for car stuff</strong> — FASTag, challans, PUC, service — not 5 different apps</span>
+      </li>
+      <li>
+        <div class="item-icon icon-green">✅</div>
+        <span><strong>Feel smart for being a good customer</strong> — Rewarded for being claim-free, not penalized</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- A Day in His Life -->
+  <div class="section">
+    <div class="section-label label-amber">A day in Rahul's life (with ACKO)</div>
+    <div class="day-timeline">
+      <div class="day-item">
+        <div class="day-time">8:30am</div>
+        <div class="day-emoji">☀️</div>
+        <div class="day-text">Opens ACKO while having coffee. Sees his Reserve earned ₹3.59 overnight. 14-day streak going strong.</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">9:15am</div>
+        <div class="day-emoji">🚗</div>
+        <div class="day-text">Notices a banner — "PUC expires in 12 days." Taps to book a slot for the weekend.</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">1:00pm</div>
+        <div class="day-emoji">💬</div>
+        <div class="day-text">Tells a colleague about ACKO Reserve. "Bro, my insurance app is literally paying me interest."</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">6:30pm</div>
+        <div class="day-emoji">📱</div>
+        <div class="day-text">Gets a small scratch in parking. Doesn't panic — pays ₹800 from Reserve. NCB stays safe.</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">10:00pm</div>
+        <div class="day-emoji">🎯</div>
+        <div class="day-text">Checks the app one last time. 16 days to his first 30-day milestone reward. Sleeps happy.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The Core Insight -->
+  <div class="section" style="background:linear-gradient(145deg,#1A1A2E,#16213E);color:white">
+    <div class="section-label" style="color:#7C3AED">The core insight</div>
+    <div style="font-size:20px;font-weight:600;line-height:1.5;margin-bottom:16px">
+      Rahul doesn't want to "manage insurance."<br>
+      He wants his money to grow, his car to be sorted, and zero surprises.
+    </div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.5);line-height:1.6">
+      ACKO Home turns a once-a-year app into a daily habit by giving Rahul a reason to come back — his money is growing, his streak is building, and everything about his car is in one place. Insurance becomes invisible. Value becomes visible.
+    </div>
+  </div>
+
+  <!-- What Success Looks Like -->
+  <div class="section">
+    <div class="section-label label-purple">What success looks like</div>
+    <div class="metric-row">
+      <div class="metric-num">5x</div>
+      <div class="metric-desc"><strong>More app opens per month</strong> — from 1 (renewal) to 5+ (daily check-ins)</div>
+    </div>
+    <div class="metric-row">
+      <div class="metric-num">30s</div>
+      <div class="metric-desc"><strong>Average session time</strong> — quick glance, see the value, close happy</div>
+    </div>
+    <div class="metric-row">
+      <div class="metric-num">70%</div>
+      <div class="metric-desc"><strong>Streak retention at Day 7</strong> — users who hit Day 7 rarely stop</div>
+    </div>
+    <div class="metric-row">
+      <div class="metric-num">₹0</div>
+      <div class="metric-desc"><strong>NCB lost on small repairs</strong> — Reserve absorbs minor expenses</div>
+    </div>
+  </div>
+
+  <div class="footer">ACKO Home · User Persona · 2026</div>
+
+</div>
+</body>
+</html>
